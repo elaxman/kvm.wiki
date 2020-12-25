@@ -1,4 +1,4 @@
-To control your VMs using Multipass and virsh
+### To control your VMs using Multipass and virsh
 
 ```
 # use the equivalent for your distribution
@@ -16,7 +16,7 @@ $ multipass stop --all
 $ sudo multipass set local.driver=libvirt
 
 ```
-Using virsh
+### Using virsh
 After launching an instance, you can see it show up in virsh 
 
 ```
@@ -35,4 +35,16 @@ root@spvl-server1:/opt/kvm# virsh list --all
 -----------------------------------
  1    primary            running
  -    nonchalant-racer   shut off
+```
+
+
+### Switching back
+
+To switch back to the default, use the qemu driver:
+```
+# stop all instances again
+$ multipass stop --all
+
+# and switch back to the qemu driver
+$ sudo multipass set local.driver=qemu
 ```
